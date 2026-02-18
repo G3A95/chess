@@ -1,20 +1,12 @@
-
+import java.Pieces;
 
 public class Board {
 
-static boolean[][] board = new Pieces[7][7];
+static Pieces[][] board = new Pieces[7][7];
 
     public static void Pieces () {
         //Método que cria várias peças nos quadrados e define as pretas e brancas
     }
-
-    public static boolean move(int x, int y, int j, int k){
-        if (board[x][y] = null || board [x][y].getColor() != board [j][k].getColor())){
-            return true;
-        } else {
-            return false;
-        }
-    } 
 
     public static int rightcolision (int row, int position) {
         int square=7;

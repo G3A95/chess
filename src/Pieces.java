@@ -1,10 +1,10 @@
 public class Pieces {
 
     public Color getColor() {
-        return color;
+        return Color.color;
     }
 
-    public static void Pawn(
+    public static void Pawn() {
         boolean first = true;
         if(first){
             Board.move(x, (y+1 || y+2), getColor())
@@ -12,9 +12,5 @@ public class Pieces {
         } else {
             Board.move(x, y+1, getColor())
         }
-    )
 
-    public static void Rook (
-        Board.move()
-    )
-}
+    }
