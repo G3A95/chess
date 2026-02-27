@@ -1,4 +1,16 @@
-public class Pieces {
+import 
+import src.Color;
+public class Pawn {
+
+int x;
+int y;
+Color color;
+
+    public static void pawn (int x, int y, Color color){
+        this.color = color;
+        this.x = x;
+        this.y = y;
+    }
 
     public Color getColor() {
         return Color;
@@ -6,7 +18,9 @@ public class Pieces {
 
 
     public static int [] position (){
-
+        int [] pos = new int [1];
+        pos[0]= this.x;
+        pos[1]= this.y;
     }
 
     public static void Pawn(int x, int y, Color color) {
@@ -18,5 +32,8 @@ public class Pieces {
         } else {
             Board.move(x, y+1, getColor())
         }
+
+        
+
 
     }
