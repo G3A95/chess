@@ -1,7 +1,13 @@
+package Pieces;
+import Game.Board;
+
 public class Pawn extends Piece {
+
+
     boolean first;
 
-    public Pawn (int x, int y, Color color){
+    public Pawn (int x, int y, Color color, Board tabuleiroatual){
+        this.tabuleiro = tabuleiroatual;
         this.color = color;
         this.x = x;
         this.y = y;
@@ -10,20 +16,20 @@ public class Pawn extends Piece {
 
     public void firstmove (){
         int pos = this.y;
-        if (Board.board[this.x][this.y+2] == null){
+        if (this.tabuleiro.board[this.x][this.y+2] == null){
         this.y = pos+2;
         this.first = false;
         }
     }
 
     public void move (){
-        if (Board.board[this.x][this.y+1] == null){
+        if (this.tabuleiro.board[this.x][this.y+1] == null){
             this.y++;
         }
     }
 
     public void takeLeft(){
-        if (Board.board[this.x-1][this.y+1].getColor()!= this.color){
+        if (this.tabuleiro.getColor(this.x-1, this.y-1)!= this.color){
             
         }
     
