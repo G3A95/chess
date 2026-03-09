@@ -19,4 +19,15 @@ public abstract class Piece {
         pos[1] = this.y;
         return pos;
     }
+
+    //Guarda a posição antiga para a meter a null e mete a nova posição no sítio onde a peça original foi "comida"
+      public void take (int x, int y){
+        int antigox= this.x;
+        int antigoy= this.y;
+
+        this.x= x;
+        this.y= y;
+
+        this.tabuleiro.board [antigox][antigoy]= null;
+    }
 }

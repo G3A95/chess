@@ -3,6 +3,13 @@ import Game.Board;
 
 public class Pawn extends Piece {
 
+    /*
+    Para a direita: x+1
+    Para a esquerda: x-1
+    Para cima: y-1
+    Para baixo: y+1
+     */
+
 
     boolean first;
 
@@ -30,14 +37,14 @@ public class Pawn extends Piece {
 
     public void takeLeft(){
         if (this.tabuleiro.getColor(this.x-1, this.y-1)!= this.color){
-            
+            take (this.x-1, this.y-1);
         }
+    }
     
-        public void takeRight(){
-            if (Board.board[this.x+1][this.y+1].getColor()!= this.color){
-                
-            }
+    public void takeRight(){
+            if (this.tabuleiro.getColor(this.x+1, this.y+1)!= this.color){
+                take (this.x+1, this.y+1);
         }
-            //Posso definir classe dentro de classe para ter tudo a contar como peças ou como faço a definir o board?
-    }        
-}
+    }
+            
+}        
