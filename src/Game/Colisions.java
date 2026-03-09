@@ -1,148 +1,203 @@
 package Game;
+
 public class Colisions {
-//Retorna o quadrado para que a peça se pode mover, caso seja da mesma cor retorna o quadrado antes, caso seja de cor contrária
-/*retorna o quadrado em que a peça pode comer a outra */
 
-    public static int rightcolision (Board Tabuleiro, int row, int position) {
-        int square=7;
-        for (int i = position+1; i<8; i++){
-            if (Tabuleiro.board [row][i] != null) {
-                square= i;
+    // ==========================================
+    // MOVIMENTOS NA HORIZONTAL E VERTICAL (TORRE)
+    // ==========================================
+
+    public static int rightcolision(Board Tabuleiro, int position, int row) {
+        int square = 7; // Valor por defeito: vai até ao fim do tabuleiro
+        
+        // Verifica do quadrado seguinte até à direita (índice aumenta)
+        for (int i = position + 1; i <= 7; i++) {
+            if (Tabuleiro.board[row][i] != null) {
+                square = i; // Encontrou uma peça
                 break;
             }
         }
 
-        if(Tabuleiro.board[row][square] != null){
-        if (Tabuleiro.getColor(row,square) == Tabuleiro.getColor(row, square)){
-            return square-1;
-        } else{
-            return square;
-        }
-        }
-        return square;
-    }
-
-    public static int leftcolision (Board Tabuleiro, int row, int position){
-        int square=0;
-        for (int i = position-1; i>=0; i--){
-            if (Tabuleiro.board [row][i] != null) {
-                square= i;
-                break;
+        // Se encontrou uma peça, verifica a cor
+        if (Tabuleiro.board[row][square] != null) {
+            // Se for aliado, para no quadrado ANTERIOR
+            if (Tabuleiro.getColor(row, square) == Tabuleiro.getColor(row, position)) {
+                return square - 1;
+            } else {
+                return square; // Se for inimigo, pode comer (vai para esse quadrado)
             }
         }
-         //Comparar as cores do que se etsá a mexer com o que está a colidir para dar return do quadrado certo ou seja o pretendido (caso coma) ou o antes desse 
-        if(Tabuleiro.board[row][square] != null){
-        if (Tabuleiro.getColor(row, square) == Tabuleiro.getColor(row, position)){
-            return square+1;
-        } else{
-            return square;
-        }
-    }
         return square;
     }
 
-    public static int upcolision (Board Tabuleiro, int column, int position) {
-        int square =0;
-        for (int i=position; i<8; i++){
-            if(Tabuleiro.board[i][column] != null) {
+    public static int leftcolision(Board Tabuleiro, int position, int row) {
+        int square = 0; // Valor por defeito: vai até ao início do tabuleiro
+        
+        // Verifica do quadrado anterior até à esquerda (índice diminui)
+        for (int i = position - 1; i >= 0; i--) {
+            if (Tabuleiro.board[row][i] != null) {
                 square = i;
                 break;
             }
         }
 
-        if (Tabuleiro.board[square][column]!=null){
-        if(Tabuleiro.getColor(square, column) == Tabuleiro.getColor(position, column)){
-            return square-1;
-        } else{
-            return square;
+        if (Tabuleiro.board[row][square] != null) {
+            if (Tabuleiro.getColor(row, square) == Tabuleiro.getColor(row, position)) {
+                return square + 1; // Se for aliado, para ANTES (à direita dele)
+            } else {
+                return square;
+            }
         }
-        }
-    return square;
+        return square;
     }
 
-
-    public static int downcolision (Board Tabuleiro, int column, int position){
-        int square =7;
-        for (int i=position; i>=0; i--){
-            if(Tabuleiro.board[i][column] != null) {
+    public static int upcolision(Board Tabuleiro, int position, int column) {
+        int square = 0;
+        
+        // CIMA: O índice da linha diminui (vai em direção ao 0)
+        for (int i = position - 1; i >= 0; i--) {
+            if (Tabuleiro.board[i][column] != null) {
                 square = i;
                 break;
             }
         }
 
-        if (Tabuleiro.board[square][column]!=null){
-        if(Tabuleiro.getColor(square, column) == Tabuleiro.getColor(position, column)){
-            return square+1;
-        } else{
-            return square;
+        if (Tabuleiro.board[square][column] != null) {
+            if (Tabuleiro.getColor(square, column) == Tabuleiro.getColor(position, column)) {
+                return square + 1; // Para no quadrado debaixo do aliado
+            } else {
+                return square;
+            }
         }
-    }
-    return square;
+        return square;
     }
 
-
-     //fazer recursiva indo aumentando e depois identificar e guardar o quadrado certo
-    public static int[] leftupcolision (Board Tabuleiro, int x, int y){
-        int [] square = new int [2];
-        square[0]= 0;
-        square[1]= 0;
-        while (x>=0 && y>=0){
-        if(Tabuleiro.board[x][y]!= null){
-            square [0]= x;
-            square [1]= y;
-            break;  //dúvida: este break faz saltar o else também?
-        } else{
-            leftupcolision(Tabuleiro, x-1, y-1);
+    public static int downcolision(Board Tabuleiro, int position, int column) {
+        int square = 7;
+        
+        // BAIXO: O índice da linha aumenta (vai em direção ao 7)
+        for (int i = position + 1; i <= 7; i++) {
+            if (Tabuleiro.board[i][column] != null) {
+                square = i;
+                break;
+            }
         }
-    }
-    return square;
-}
 
-    public static int[] leftdowncolision (Board Tabuleiro, int x, int y){
-        int [] square = new int [2];
-        square[0]= 7;
-        square[1]= 0;
-        while (x<=7 && y>=0){
-        if(Tabuleiro.board[x][y]!= null){
-            square [0]= x;
-            square [1]= y;
-            break;
-        } else{
-            leftdowncolision(Tabuleiro, x+1, y-1);
+        if (Tabuleiro.board[square][column] != null) {
+            if (Tabuleiro.getColor(square, column) == Tabuleiro.getColor(position, column)) {
+                return square - 1; // Para no quadrado em cima do aliado
+            } else {
+                return square;
+            }
         }
-    }
-    return square;
+        return square;
     }
 
-    public static int[] rightupcolision (Board Tabuleiro, int x, int y){
-        int [] square = new int [2];
-        square[0]= 0;
-        square[1]= 7;
-        while (x>=0 && y<=7){
-        if(Tabuleiro.board[x][y]!= null){
-            square [0]= x;
-            square [1]= y;
-            break;
-        } else{
-            rightupcolision(Tabuleiro, x-1, y+1);
+    // ==========================================
+    // MOVIMENTOS NA DIAGONAL (BISPO / RAINHA)
+    // ==========================================
+
+    public static int[] leftupcolision(Board Tabuleiro, int x, int y) {
+        int currentX = x - 1;
+        int currentY = y - 1;
+        int[] square = new int[2];
+
+        // Enquanto estiver dentro do tabuleiro
+        while (currentX >= 0 && currentY >= 0) {
+            if (Tabuleiro.board[currentX][currentY] != null) { // Encontrou peça
+                if (Tabuleiro.getColor(currentX, currentY) == Tabuleiro.getColor(x, y)) {
+                    // Aliado: recua um passo na diagonal
+                    square[0] = currentX + 1;
+                    square[1] = currentY + 1;
+                } else {
+                    // Inimigo: fica com a casa para comer
+                    square[0] = currentX;
+                    square[1] = currentY;
+                }
+                return square;
+            }
+            // Avança na diagonal
+            currentX--;
+            currentY--;
         }
-    }
-    return square;
+        
+        // Se chegou ao fim do tabuleiro sem bater em nada, guarda a borda
+        square[0] = currentX + 1;
+        square[1] = currentY + 1;
+        return square;
     }
 
-    public static int [] rightdowncolision (Board Tabuleiro, int x, int y){
-        int [] square = new int[2];
-        square[0]= 7;
-        square[1]= 7;
-        while (x<=7 && y<=7){
-            if(Tabuleiro.board[x][y]!= null){
-            square [0]= x;
-            square [1]= y;
-            break;
-        } else{
-            rightupcolision(Tabuleiro, x+1, y+1);
+    public static int[] leftdowncolision(Board Tabuleiro, int x, int y) {
+        int currentX = x - 1;
+        int currentY = y + 1; // Para baixo o Y aumenta
+        int[] square = new int[2];
+
+        while (currentX >= 0 && currentY <= 7) {
+            if (Tabuleiro.board[currentX][currentY] != null) {
+                if (Tabuleiro.getColor(currentX, currentY) == Tabuleiro.getColor(x, y)) {
+                    square[0] = currentX + 1;
+                    square[1] = currentY - 1; // Recua na diagonal
+                } else {
+                    square[0] = currentX;
+                    square[1] = currentY;
+                }
+                return square;
+            }
+            currentX--;
+            currentY++;
         }
+        
+        square[0] = currentX + 1;
+        square[1] = currentY - 1;
+        return square;
+    }
+
+    public static int[] rightupcolision(Board Tabuleiro, int x, int y) {
+        int currentX = x + 1; // Para a direita o X aumenta
+        int currentY = y - 1;
+        int[] square = new int[2];
+
+        while (currentX <= 7 && currentY >= 0) {
+            if (Tabuleiro.board[currentX][currentY] != null) {
+                if (Tabuleiro.getColor(currentX, currentY) == Tabuleiro.getColor(x, y)) {
+                    square[0] = currentX - 1; // Recua
+                    square[1] = currentY + 1; // Recua
+                } else {
+                    square[0] = currentX;
+                    square[1] = currentY;
+                }
+                return square;
+            }
+            currentX++;
+            currentY--;
         }
+
+        square[0] = currentX - 1;
+        square[1] = currentY + 1;
+        return square;
+    }
+
+    public static int[] rightdowncolision(Board Tabuleiro, int x, int y) {
+        int currentX = x + 1;
+        int currentY = y + 1;
+        int[] square = new int[2];
+
+        while (currentX <= 7 && currentY <= 7) {
+            if (Tabuleiro.board[currentX][currentY] != null) {
+                if (Tabuleiro.getColor(currentX, currentY) == Tabuleiro.getColor(x, y)) {
+                    square[0] = currentX - 1;
+                    square[1] = currentY - 1;
+                } else {
+                    square[0] = currentX;
+                    square[1] = currentY;
+                }
+                return square;
+            }
+            currentX++;
+            currentY++;
+        }
+
+        square[0] = currentX - 1;
+        square[1] = currentY - 1;
         return square;
     }
 }
