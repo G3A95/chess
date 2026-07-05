@@ -4,26 +4,42 @@ import Game.Board;
 import Game.Colisions;
 
 public class Rook extends Piece {
-        /*
-    Para a direita: x+1
-    Para a esquerda: x-1
-    Para cima: y-1
-    Para baixo: y+1
-     */
 
     public Rook (int x, int y, Color color, Board tabuleiroatual){
-        this.tabuleiro = tabuleiroatual;
-        this.color = color;
-        this.x = x;
-        this.y = y;
+        super (color, x, y);
     }
 
-    public void move (int x, int y){
-        int maxleft = Colisions.leftcolision (tabuleiro, this.x, this.y);
-        int maxright = Colisions.rightcolision(tabuleiro, this.x, this.y);
-        int maxup = Colisions.upcolision()
+    public void moveLeft (int mvx){
+        int left = Colisions.leftcolision (tabuleiro, this.x, this.y);
+
+        if (mvx >=left){
+            this.x= mvx;
+        }
 
     }
 
+    public void moveRight (int mvx){
+    int right = Colisions.rightcolision(tabuleiro, this.x, this.y);
+
+        if(mvx <= right){
+            this.x = mvx;
+        }
+    }
+
+    public void moveUp (int mvy){
+    int up = Colisions.upcolision(tabuleiro, this.x, this.y);
+
+        if(mvy <= up){
+            this.y = mvy;
+        }
+    }
+
+ public void moveDown (int mvy){
+    int down = Colisions.downcolision(tabuleiro, this.x, this.y); 
+
+        if(mvy <= down){
+            this.y = mvy;
+        }
+    }
     
 }

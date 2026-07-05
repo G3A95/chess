@@ -3,13 +3,19 @@ package Pieces;
 import Game.Board;;
 
 public abstract class Piece {
-    int x;
-    int y;
-    Color color;
+    protected int x;
+    protected int y;
+    private final Color color;
 
     protected Board tabuleiro;
 
-    public Color getcolor(){
+    public Piece (Color color, int x, int y){
+        this.color = color;
+        this.x = x;
+        this.y = y;
+    }
+
+    public Color getColor(){
         return this.color;
     }
 

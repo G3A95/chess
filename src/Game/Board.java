@@ -16,11 +16,14 @@ public Piece getPiece (int x, int y) {
     return board [x][y];
 }
 
- public Color getColor(int x, int y) {
-        return this.board[x][y].getcolor();
+ public Color getBoardColor(int x, int y) {
+    if (this.board [x][y] == null){
+        return null;
+    }
+        return this.board[x][y].getColor();
     }
 
-    public static void Pieces () {
-        //Método que cria várias peças nos quadrados e define as pretas e brancas
+    public static void main () {
+        //Método que cria várias peças nos quadrados e define as pretas e brancas e faz a lógica do jogo
     }
 }

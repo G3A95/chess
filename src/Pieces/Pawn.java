@@ -3,50 +3,48 @@ import Game.Board;
 
 public class Pawn extends Piece {
 
-    boolean first;
-    int moves;
+    private boolean first;
+    private int direcao;
 
-    public Pawn (int x, int y, Color color, Board tabuleiroatual){
-        this.tabuleiro = tabuleiroatual;
-        this.color = color;
-        this.x = x;
-        this.y = y;
+    public Pawn (int x, int y, Color color){
+        
+        super (color, x, y);
         this.first = true;
-        this.moves=0;
+        if (getColor().equals(Color.WHITE)){
+            this.direcao = 1;
+        } else {
+            this.direcao = -1;
+        }
     }
 
     public void firstmove (){
         int pos = this.y;
-        if (this.tabuleiro.board[this.x][this.y+2] == null){
-        this.y = pos+2;
+        if (this.tabuleiro.board[this.x][this.y+(2*direcao)] == null && this.tabuleiro.board[this.x][this.y+(direcao)] == null && first){
+        this.y = pos+(2*direcao);
         this.first = false;
         }
-        this.moves++;
     }
 
     public void move (){
-        if (this.tabuleiro.board[this.x][this.y+1] == null){
-            this.y++;
+        if (this.tabuleiro.board[this.x][this.y+direcao] == null){
+            this.y += direcao;
         }
-        this.moves++;
     }
 
     public void takeLeft(){
-        if (this.tabuleiro.getColor(this.x-1, this.y-1)!= this.color){
-            take (this.x-1, this.y-1);
+        if (this.tabuleiro.getBoardColor(this.x-direcao, this.y+direcao)!= getColor() && this.tabuleiro.getBoardColor(this.x+=direcao, this.y+=direcao)!= null){
+            take (this.x-=direcao, this.y+=direcao);
         }
-        this.moves++;
     }
     
     public void takeRight(){
-        if (this.tabuleiro.getColor(this.x+1, this.y+1)!= this.color){
-            take (this.x+1, this.y+1);
+        if (this.tabuleiro.getBoardColor(this.x+direcao, this.y+direcao)!= getColor() && this.tabuleiro.getBoardColor(this.x+=direcao, this.y+=direcao)!= null){
+            take (this.x+=direcao, this.y+=direcao);
         }
-        this.moves++;
     }
 
     public void transform(){
-        if (this.moves == 6){
+        if ((getColor().equals(Color.WHITE) && this.y == 7) || (getColor().equals(Color.BLACK) && this.y == 0)){
             this.tabuleiro.board [this.x][this.y] = new Queen();
         }
     }
