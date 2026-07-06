@@ -7,30 +7,82 @@ public class Horsey extends Piece {
     }
 
     public void moveUpRight (){
-        if (tabuleiro.getBoardColor(x, y) != getColor() && x<=7 && x>=0 && y<=7 && y>=0){
-            this.x = x+1;
-            this.y = y+2;
+        int novoX = this.x + 1;
+        int novoY = this.y + 2;
+        
+        if (novoX >= 0 && novoX <= 7 && novoY >= 0 && novoY <= 7 && tabuleiro.getBoardColor(novoX, novoY) != getColor()){
+            this.x = novoX;
+            this.y = novoY;
         }
     }
 
     public void moveUpLeft (){
-        if (tabuleiro.getBoardColor(x, y) != getColor() && x<=7 && x>=0 && y<=7 && y>=0){
-            this.x = x-1;
-            this.y = y+2;
+        int novoX = this.x - 1;
+        int novoY = this.y + 2;
+        
+        if (novoX >= 0 && novoX <= 7 && novoY >= 0 && novoY <= 7 && tabuleiro.getBoardColor(novoX, novoY) != getColor()){
+            this.x = novoX;
+            this.y = novoY;
         }
     }
 
     public void moveDownRight (){
-        if (tabuleiro.getBoardColor(x, y) != getColor() && x<=7 && x>=0 && y<=7 && y>=0){
-            this.x = x+1;
-            this.y = y-2;
+        int novoX = this.x + 1;
+        int novoY = this.y - 2;
+        
+        if (novoX >= 0 && novoX <= 7 && novoY >= 0 && novoY <= 7 && tabuleiro.getBoardColor(novoX, novoY) != getColor()){
+            this.x = novoX;
+            this.y = novoY;
         }
     }
 
     public void moveDownLeft (){
-        if (tabuleiro.getBoardColor(x, y) != getColor() && x<=7 && x>=0 && y<=7 && y>=0){
-            this.x = x-1;
-            this.y = y-2;
+        int novoX = this.x - 1;
+        int novoY = this.y - 2;
+        
+        if (novoX >= 0 && novoX <= 7 && novoY >= 0 && novoY <= 7 && tabuleiro.getBoardColor(novoX, novoY) != getColor()){
+            this.x = novoX;
+            this.y = novoY;
+        }
+    }
+
+    public void moveRightUp (){
+        int novoX = this.x + 2;
+        int novoY = this.y + 1;
+        
+        if (novoX >= 0 && novoX <= 7 && novoY >= 0 && novoY <= 7 && tabuleiro.getBoardColor(novoX, novoY) != getColor()){
+            this.x = novoX;
+            this.y = novoY;
+        }
+    }
+
+    public void moveRightDown (){
+        int novoX = this.x + 2;
+        int novoY = this.y - 1;
+        
+        if (novoX >= 0 && novoX <= 7 && novoY >= 0 && novoY <= 7 && tabuleiro.getBoardColor(novoX, novoY) != getColor()){
+            this.x = novoX;
+            this.y = novoY;
+        }
+    }
+
+    public void moveLeftUp (){
+        int novoX = this.x - 2;
+        int novoY = this.y + 1;
+        
+        if (novoX >= 0 && novoX <= 7 && novoY >= 0 && novoY <= 7 && tabuleiro.getBoardColor(novoX, novoY) != getColor()){
+            this.x = novoX;
+            this.y = novoY;
+        }
+    }
+
+    public void moveLeftDown (){
+        int novoX = this.x - 2;
+        int novoY = this.y - 1;
+        
+        if (novoX >= 0 && novoX <= 7 && novoY >= 0 && novoY <= 7 && tabuleiro.getBoardColor(novoX, novoY) != getColor()){
+            this.x = novoX;
+            this.y = novoY;
         }
     }
 }
