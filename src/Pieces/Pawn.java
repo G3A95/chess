@@ -45,7 +45,7 @@ public class Pawn extends Piece {
 
     public void transform(){
         if ((getColor().equals(Color.WHITE) && this.y == 7) || (getColor().equals(Color.BLACK) && this.y == 0)){
-            this.tabuleiro.board [this.x][this.y] = new Queen();
+            new Queen(getColor(), this.x, this.y);
         }
     }
             

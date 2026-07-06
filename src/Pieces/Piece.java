@@ -18,7 +18,7 @@ public abstract class Piece {
     public Color getColor(){
         return this.color;
     }
-
+ 
 
     //Guarda a posição antiga para a meter a null e mete a nova posição no sítio onde a peça original foi "comida"
       public void take (int x, int y){
