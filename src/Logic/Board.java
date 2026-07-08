@@ -23,7 +23,7 @@ public Color getBoardColor(int x, int y) {
         return this.board[x][y].getColor();
     }
 
-public void initialState (Board tabuleiro){
+public void initialState (){
     int i =0;
     while (i<8){
         this.board[i][1] = new Pawn (i,1, Color.WHITE);
@@ -67,26 +67,4 @@ public void initialState (Board tabuleiro){
     this.board [3][7] = this.reiPreto;
 
 }
-
-public Boolean xeque (){
-    
-}
-
-public Boolean xequeMate (){
-
-}
-
-    public static void main () {
-       Board tabuleiro = new Board ();
-       initialState (tabuleiro);
-       Boolean whiteTurn = true;
-
-       while (!xequeMate()){
-        if (whiteTurn){
-
-            whiteTurn = false;
-        }
-       }
-       
-    }
 }
