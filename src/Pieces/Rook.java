@@ -5,7 +5,7 @@ import Game.Colisions;
 
 public class Rook extends Piece {
 
-    public Rook (int x, int y, Color color, Board tabuleiroatual){
+    public Rook (int x, int y, Color color){
         super (color, x, y);
     }
 
