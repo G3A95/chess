@@ -1,6 +1,6 @@
 package Pieces;
 
-import Game.Colisions;
+import Logic.Colisions;
 
 public class Queen extends Piece {
     public Queen (Color color, int x, int y){

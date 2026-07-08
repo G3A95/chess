@@ -1,7 +1,6 @@
 package Pieces;
 
-import Game.Board;
-import Game.Colisions;
+import Logic.Colisions;
 
 public class Rook extends Piece {
 

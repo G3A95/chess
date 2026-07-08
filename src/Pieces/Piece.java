@@ -1,6 +1,6 @@
 package Pieces;
 
-import Game.Board;;
+import Logic.Board;;
 
 public abstract class Piece {
     protected int x;
@@ -19,15 +19,4 @@ public abstract class Piece {
         return this.color;
     }
  
-
-    //Guarda a posição antiga para a meter a null e mete a nova posição no sítio onde a peça original foi "comida"
-      public void take (int x, int y){
-        int antigox= this.x;
-        int antigoy= this.y;
-
-        this.x= x;
-        this.y= y;
-
-        this.tabuleiro.board [antigox][antigoy]= null;
-    }
 }

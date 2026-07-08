@@ -1,5 +1,5 @@
 package Pieces;
-import Game.Colisions;
+import Logic.Colisions;
 
 public class Bishop extends Piece {
     public Bishop (Color color, int x, int y){

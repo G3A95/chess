@@ -1,6 +1,4 @@
 package Pieces;
-import Game.Board;
-
 public class Pawn extends Piece {
 
     private boolean first;
@@ -33,14 +31,16 @@ public class Pawn extends Piece {
 
     public void takeLeft(){
         if (this.tabuleiro.getBoardColor(this.x-direcao, this.y+direcao)!= getColor() && this.tabuleiro.getBoardColor(this.x+=direcao, this.y+=direcao)!= null){
-            take (this.x-=direcao, this.y+=direcao);
+            this.x-=direcao;
+            this.y+=direcao;
         }
     }
     
     public void takeRight(){
         if (this.tabuleiro.getBoardColor(this.x+direcao, this.y+direcao)!= getColor() && this.tabuleiro.getBoardColor(this.x+=direcao, this.y+=direcao)!= null){
-            take (this.x+=direcao, this.y+=direcao);
-        }
+           this.x+=direcao;
+           this.y+=direcao;
+        } 
     }
 
     public void transform(){
