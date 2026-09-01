@@ -1,5 +1,8 @@
 package Logic;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import Pieces.*;
 
 public class Board {
@@ -7,6 +10,7 @@ public class Board {
 public Piece[][] board;
 public King reiBranco;
 public King reiPreto;
+List<Posicao> posicoes = new ArrayList<>();
 
 public Board (){
     this.board = new Piece [8] [8];
@@ -22,6 +26,65 @@ public Color getBoardColor(int x, int y) {
     }
         return this.board[x][y].getColor();
     }
+
+public List<int[]> getCheckers(Color corDoRei) {
+    List<int[]> pecasAtacantes = new ArrayList<>();
+    
+    // 1. Descobrir qual dos teus "ponteiros VIP" vais usar
+    King reiAlvo;
+    if (corDoRei == Color.WHITE) {
+        reiAlvo = this.reiBranco;
+    } else {
+        reiAlvo = this.reiPreto;
+    }
+
+    // A partir daqui, usas o "reiAlvo" para disparar os radares!
+    int xDoRei = reiAlvo.getX();
+    int yDoRei = reiAlvo.getY();
+
+    // ==========================================
+    // 1. RADARES DIAGONAIS (Devolvem X e Y)
+    // Ameaças: Bispos (Bishop) e Rainhas (Queen)
+    // ==========================================
+    int[] rightUp = Colisions.rightupcolision(this, xDoRei, yDoRei);
+    int[] rightDown = Colisions.rightdowncolision(this, xDoRei, yDoRei);
+    int[] leftUp = Colisions.leftupcolision(this, xDoRei, yDoRei);
+    int[] leftDown = Colisions.leftdowncolision(this, xDoRei, yDoRei);
+
+    // ==========================================
+    // 2. RADARES RETOS (Devolvem apenas 1 eixo)
+    // Ameaças: Torres (Rook) e Rainhas (Queen)
+    // ==========================================
+    // Como o X fica igual (xDoRei), o método devolve apenas o Y da colisão
+    int upY = Colisions.upcolision(this, xDoRei, yDoRei);
+    int downY = Colisions.downcolision(this, xDoRei, yDoRei);
+
+    // Como o Y fica igual (yDoRei), o método devolve apenas o X da colisão
+    int leftX = Colisions.leftcolision(this, xDoRei, yDoRei);
+    int rightX = Colisions.rightcolision(this, xDoRei, yDoRei);
+
+    // ==========================================
+    // 3. RADARES EM "L" (Saltos Diretos)
+    // Ameaças: Cavalos (Horsey)
+    // ==========================================
+    // O Cavalo não usa a classe Colisions porque salta.
+    int[] horse1 = {xDoRei + 1, yDoRei - 2}; 
+    int[] horse2 = {xDoRei + 2, yDoRei - 1}; 
+    int[] horse3 = {xDoRei + 2, yDoRei + 1}; 
+    int[] horse4 = {xDoRei + 1, yDoRei + 2}; 
+    int[] horse5 = {xDoRei - 1, yDoRei + 2}; 
+    int[] horse6 = {xDoRei - 2, yDoRei + 1}; 
+    int[] horse7 = {xDoRei - 2, yDoRei - 1}; 
+    int[] horse8 = {xDoRei - 1, yDoRei - 2}; 
+
+    //NOTA: Os radares funcionam neste caso pois se tiver uma peça vazia nas colisões significa que detetou uma peça de um aliado e devolve a casa nates da peça do aliado
+
+    return pecasAtacantes;
+}
+    // 4. Disparar radares em 'L' (procurar Cavalos)
+    // 5. Se o radar bater num inimigo certo, fazer: pecasAtacantes.add(new int[]{xEnimigo, yEnimigo});
+
+
 
 public void initialState (){
     int i =0;
