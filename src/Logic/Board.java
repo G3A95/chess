@@ -51,18 +51,6 @@ public List<int[]> getCheckers(Color corDoRei) {
     int[] leftUp = Colisions.leftupcolision(this, xDoRei, yDoRei);
     int[] leftDown = Colisions.leftdowncolision(this, xDoRei, yDoRei);
 
-    // ==========================================
-    // 2. RADARES RETOS (Devolvem apenas 1 eixo)
-    // Ameaças: Torres (Rook) e Rainhas (Queen)
-    // ==========================================
-    // Como o X fica igual (xDoRei), o método devolve apenas o Y da colisão
-    int upY = Colisions.upcolision(this, xDoRei, yDoRei);
-    int downY = Colisions.downcolision(this, xDoRei, yDoRei);
-
-    // Como o Y fica igual (yDoRei), o método devolve apenas o X da colisão
-    int leftX = Colisions.leftcolision(this, xDoRei, yDoRei);
-    int rightX = Colisions.rightcolision(this, xDoRei, yDoRei);
-
     if (enemyDetector(rightUp, corDoRei, "DIAGONAL")){
         pecasAtacantes.add (rightUp);
     }
@@ -78,6 +66,29 @@ public List<int[]> getCheckers(Color corDoRei) {
     if (enemyDetector(leftDown, corDoRei, "DIAGONAL")){
         pecasAtacantes.add (leftDown);
     }
+
+    // ==========================================
+    // RADARES RETOS (Torres e Rainhas)
+    // ==========================================
+    // UP (Cima): O X é o mesmo, o Y muda
+    int upY = Colisions.upcolision(this, xDoRei, yDoRei);
+    int[] coordUp = new int[]{xDoRei, upY};
+    if (enemyDetector(coordUp, corDoRei, "RETO")) pecasAtacantes.add(coordUp);
+
+    // DOWN (Baixo): O X é o mesmo, o Y muda
+    int downY = Colisions.downcolision(this, xDoRei, yDoRei);
+    int[] coordDown = new int[]{xDoRei, downY};
+    if (enemyDetector(coordDown, corDoRei, "RETO")) pecasAtacantes.add(coordDown);
+
+    // LEFT (Esquerda): O Y é o mesmo, o X muda
+    int leftX = Colisions.leftcolision(this, xDoRei, yDoRei);
+    int[] coordLeft = new int[]{leftX, yDoRei};
+    if (enemyDetector(coordLeft, corDoRei, "RETO")) pecasAtacantes.add(coordLeft);
+
+    // RIGHT (Direita): O Y é o mesmo, o X muda
+    int rightX = Colisions.rightcolision(this, xDoRei, yDoRei);
+    int[] coordRight = new int[]{rightX, yDoRei};
+    if (enemyDetector(coordRight, corDoRei, "RETO")) pecasAtacantes.add(coordRight);
 
     // ==========================================
     // RADARES EM L (Cavalos)
@@ -107,6 +118,39 @@ public List<int[]> getCheckers(Color corDoRei) {
     if (enemyDetector(horse8, corDoRei, "CAVALO")) pecasAtacantes.add(horse8);
 
 
+    //Radares peão
+
+    if (corDoRei == Color.WHITE){
+    int[] peao1 = new int[] {xDoRei - 1, yDoRei + 1};
+    if (enemyDetector(peao1, corDoRei, "PEAO")) pecasAtacantes.add (peao1);
+    
+    int[] peao2 = new int[] {xDoRei + 1, yDoRei + 1};
+    if (enemyDetector(peao2, corDoRei, "PEAO")) pecasAtacantes.add (peao2);
+    }
+
+    if (corDoRei == Color.BLACK){
+    int[] peao3 = new int[] {xDoRei - 1, yDoRei - 1};
+    if (enemyDetector(peao3, corDoRei, "PEAO")) pecasAtacantes.add (peao3);
+    
+    int[] peao4 = new int[] {xDoRei + 1, yDoRei - 1};
+    if (enemyDetector(peao4, corDoRei, "PEAO")) pecasAtacantes.add (peao4);
+    }
+
+       // ==========================================
+    // RADARES DO REI (Ameaça Adjacente)
+    // ==========================================
+    int[][] casasRei = {
+        {xDoRei - 1, yDoRei - 1}, {xDoRei, yDoRei - 1}, {xDoRei + 1, yDoRei - 1},
+        {xDoRei - 1, yDoRei},                           {xDoRei + 1, yDoRei},
+        {xDoRei - 1, yDoRei + 1}, {xDoRei, yDoRei + 1}, {xDoRei + 1, yDoRei + 1}
+    };
+
+    for (int[] casa : casasRei) {
+        if (enemyDetector(casa, corDoRei, "REI")) {
+            pecasAtacantes.add(casa);
+        }
+    }
+
     return pecasAtacantes;
 }
 
@@ -130,6 +174,14 @@ public List<int[]> getCheckers(Color corDoRei) {
     
     if (tipoDeRadar.equals("CAVALO")) {
         return (pecaEncontrada instanceof Horsey);
+    }
+
+    if (tipoDeRadar.equals("PEAO")) {
+        return (pecaEncontrada instanceof Pawn);
+    }
+
+    if (tipoDeRadar.equals("REI")) {
+        return (pecaEncontrada instanceof King);
     }
 
     }
