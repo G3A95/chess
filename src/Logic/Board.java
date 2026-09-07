@@ -63,26 +63,79 @@ public List<int[]> getCheckers(Color corDoRei) {
     int leftX = Colisions.leftcolision(this, xDoRei, yDoRei);
     int rightX = Colisions.rightcolision(this, xDoRei, yDoRei);
 
-    // ==========================================
-    // 3. RADARES EM "L" (Saltos Diretos)
-    // Ameaças: Cavalos (Horsey)
-    // ==========================================
-    // O Cavalo não usa a classe Colisions porque salta.
-    int[] horse1 = {xDoRei + 1, yDoRei - 2}; 
-    int[] horse2 = {xDoRei + 2, yDoRei - 1}; 
-    int[] horse3 = {xDoRei + 2, yDoRei + 1}; 
-    int[] horse4 = {xDoRei + 1, yDoRei + 2}; 
-    int[] horse5 = {xDoRei - 1, yDoRei + 2}; 
-    int[] horse6 = {xDoRei - 2, yDoRei + 1}; 
-    int[] horse7 = {xDoRei - 2, yDoRei - 1}; 
-    int[] horse8 = {xDoRei - 1, yDoRei - 2}; 
+    if (enemyDetector(rightUp, corDoRei, "DIAGONAL")){
+        pecasAtacantes.add (rightUp);
+    }
 
-    //NOTA: Os radares funcionam neste caso pois se tiver uma peça vazia nas colisões significa que detetou uma peça de um aliado e devolve a casa nates da peça do aliado
+    if (enemyDetector(rightDown, corDoRei, "DIAGONAL")){
+        pecasAtacantes.add (rightDown);
+    }
+
+    if (enemyDetector(leftUp, corDoRei, "DIAGONAL")){
+        pecasAtacantes.add (leftUp);
+    }
+
+    if (enemyDetector(leftDown, corDoRei, "DIAGONAL")){
+        pecasAtacantes.add (leftDown);
+    }
+
+    // ==========================================
+    // RADARES EM L (Cavalos)
+    // ==========================================
+    int[] horse1 = new int[]{xDoRei + 1, yDoRei - 2}; 
+    if (enemyDetector(horse1, corDoRei, "CAVALO")) pecasAtacantes.add(horse1);
+
+    int[] horse2 = new int[]{xDoRei + 2, yDoRei - 1}; 
+    if (enemyDetector(horse2, corDoRei, "CAVALO")) pecasAtacantes.add(horse2);
+    
+    int[] horse3 = new int[]{xDoRei + 2, yDoRei + 1}; 
+    if (enemyDetector(horse3, corDoRei, "CAVALO")) pecasAtacantes.add(horse3);
+    
+    int[] horse4 = new int[]{xDoRei + 1, yDoRei + 2}; 
+    if (enemyDetector(horse4, corDoRei, "CAVALO")) pecasAtacantes.add(horse4);
+    
+    int[] horse5 = new int[]{xDoRei - 1, yDoRei + 2}; 
+    if (enemyDetector(horse5, corDoRei, "CAVALO")) pecasAtacantes.add(horse5);
+    
+    int[] horse6 = new int[]{xDoRei - 2, yDoRei + 1}; 
+    if (enemyDetector(horse6, corDoRei, "CAVALO")) pecasAtacantes.add(horse6);
+    
+    int[] horse7 = new int[]{xDoRei - 2, yDoRei - 1}; 
+    if (enemyDetector(horse7, corDoRei, "CAVALO")) pecasAtacantes.add(horse7);
+    
+    int[] horse8 = new int[]{xDoRei - 1, yDoRei - 2}; 
+    if (enemyDetector(horse8, corDoRei, "CAVALO")) pecasAtacantes.add(horse8);
+
 
     return pecasAtacantes;
 }
-    // 4. Disparar radares em 'L' (procurar Cavalos)
-    // 5. Se o radar bater num inimigo certo, fazer: pecasAtacantes.add(new int[]{xEnimigo, yEnimigo});
+
+    //Deteta a cor da peça e verifica se é inimgia do rei ou não de acordo com o resultado das colisions
+    public boolean enemyDetector (int [] coords, Color kingColor, String tipoDeRadar){
+        if (coords[0] <0 || coords[0] >7 || coords[1] >7 || coords[1]<0){
+            return false;
+        }
+        Piece pecaEncontrada = getPiece(coords[0], coords[1]);
+    
+    if (pecaEncontrada != null && pecaEncontrada.getColor() != kingColor) {
+        
+    if (tipoDeRadar.equals("DIAGONAL")) {
+        // Na diagonal, só temos medo de Bispos e Rainhas
+        return (pecaEncontrada instanceof Bishop) || (pecaEncontrada instanceof Queen);
+    }
+    
+    if (tipoDeRadar.equals("RETO")) {
+       return (pecaEncontrada instanceof Rook) || (pecaEncontrada instanceof Queen);
+    }
+    
+    if (tipoDeRadar.equals("CAVALO")) {
+        return (pecaEncontrada instanceof Horsey);
+    }
+
+    }
+
+    return false; // Se não for nenhuma destas ameaças
+}
 
 
 
